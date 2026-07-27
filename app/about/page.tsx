@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = getPageTitle(locale, "/about");
   const description = dictionaries[locale].pageHeaders.about.subtitle;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: "/about" },
     openGraph: { title, description, url: "/about" },

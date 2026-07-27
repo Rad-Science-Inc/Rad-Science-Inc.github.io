@@ -2,7 +2,7 @@ import type { Locale } from "./constants";
 
 export const dictionaries = {
   ko: {
-    brand: "래드사이언스",
+    brand: "래드사이언스 Rad Science",
     nav: {
       about: "회사 소개",
       services: "서비스",
@@ -50,7 +50,7 @@ export const dictionaries = {
         { num: "5+", label: "협력 기관" },
         { num: "99%", label: "고객 만족도" },
         { num: "5년+", label: "연구 경험" },
-        { num: "50+", label: "SCI(E) 논문 (대표 및 사내이사)" },
+        { num: "15+", label: "SCI(E) 논문 (대표 및 사내이사)" },
       ],
     },
     about: {
@@ -271,7 +271,7 @@ export const dictionaries = {
       subtitle: "의료 AI 프로젝트의 성패는 기술만큼 도메인 이해에 달려 있습니다",
       strengths: [
         { num: "5+", label: "납품 기관", desc: "국외 대학병원 및 연구기관" },
-        { num: "50+", label: "SCI(E) 논문", desc: "대표 및 사내이사 저자로 참여한 논문" },
+        { num: "15+", label: "SCI(E) 논문", desc: "대표 및 사내이사 저자로 참여한 논문" },
         { num: "5년+", label: "의료 AI 경험", desc: "영상, 오디오, 정형, 시계열 데이터 등" },
         { num: "99%", label: "고객 만족도", desc: "납품 후 유지보수 및 재계약률" },
       ],
@@ -312,14 +312,14 @@ export const dictionaries = {
       home: "Home",
       about: {
         badge: "About Us",
-        title: "At the Intersection of Medicine and AI",
-        subtitle: "A medical AI corporation born from the convergence of radiology and data science",
+        title: "Combining Medical Data and Computer Science to Design New Possibilities",
+        subtitle: "A medical data research corporation born from the convergence of medical research and computer science",
         breadcrumb: "About",
       },
       services: {
         badge: "Services",
-        title: "Specialized Medical AI Services",
-        subtitle: "Delivering data-driven insight across the full research lifecycle",
+        title: "Specialized Medical Research Services",
+        subtitle: "Delivering data-driven insight across the full medical research process, from data collection to analysis",
         breadcrumb: "Services",
       },
       contact: {
@@ -348,19 +348,19 @@ export const dictionaries = {
         { num: "5+", label: "Partner Institutions" },
         { num: "99%", label: "Client Satisfaction" },
         { num: "5+ Yrs", label: "Research Experience" },
-        { num: "50+", label: "SCI(E) Publications (CEO and  Executive Director)" },
+        { num: "15+", label: "SCI(E) Publications (CEO and Executive Director)" },
       ],
     },
     about: {
       titleLine1: "At the Intersection of Medicine and AI,",
       titleLine2Gradient: "New Possibilities",
       paragraph1:
-        "Rad Science is a medical AI company born from the convergence of Radiology and Data Science.",
+        "Rad Science is a medical AI company born from the convergence of medical research and Data Science.",
       paragraph2:
-        "Combining medical domain expertise built through collaboration with leading university hospitals and research institutions in Korea with cutting-edge deep learning technology, we help researchers gain clinical insights faster and more accurately. Since our corporate transition in 2024, we've expanded this expertise into computational science, bio, climate & energy, defense & aerospace, robotics & IoT, and other science and technology fields, building a more systematic and reliable service framework.",
+        "Combining medical domain expertise built through collaboration with leading university hospitals and research institutions in Korea with cutting-edge deep learning technology, we help researchers gain clinical insights faster and more accurately.",
       leadership: {
         sectionLabel: "Leadership",
-        ceoName: "Jin Cho",
+        ceoName: "Hyunjin Cho",
         ceoRole: "CEO",
         timeline: [
           {
@@ -404,6 +404,11 @@ export const dictionaries = {
             desc: "Posted a preprint on neurosurgery software research to arXiv (currently under review at Behavior Research Methods)",
           },
           {
+            year: "2026 (Current)",
+            title: "Finishing PhD Remotely from Korea",
+            desc: "Also has three additional papers under review, including in Behavior Research Methods and Laryngoscope",
+          },
+          {
             year: "Jul 2026",
             title: "Founded Rad Science Inc.",
             desc: "Officially registered Rad Science Inc.",
@@ -421,7 +426,7 @@ export const dictionaries = {
       businessAreas: {
         sectionLabel: "Business Areas",
         title: "Business Areas",
-        desc: "Beyond medical AI, we're expanding our data-driven R&D capabilities into computational science, bio, climate & energy, defense & aerospace, and robotics & IoT.",
+        desc: "Based on computational science modeling, we're expanding our R&D capabilities into diverse research fields such as medical AI and drug discovery.",
         items: [
           {
             title: "AI & Data Science",
@@ -429,19 +434,11 @@ export const dictionaries = {
           },
           {
             title: "Bio & Healthcare",
-            desc: "Built on medical and digital health research, we support bioinformatics, omics big-data analysis, and drug candidate discovery.",
+            desc: "Built on medical and digital health research, we support multi-modal dataset analysis, biomarker discovery, and drug candidate discovery.",
           },
           {
-            title: "Advanced Convergence Tech",
-            desc: "We contribute to intelligent-systems R&D across climate/ocean/energy, defense/aerospace/disaster safety, and robotics/sensors/IoT.",
-          },
-          {
-            title: "National R&D & Commercialization",
-            desc: "We carry out government-funded and industry-academia joint research, translating results and IP into technology transfer, licensing, and commercialization.",
-          },
-          {
-            title: "Research Support & Education",
-            desc: "From research database construction to manuscript support and specialized training programs, we broadly support the research ecosystem.",
+            title: "Research Support",
+            desc: "From research database construction to manuscript writing support, we broadly support researchers' needs.",
           },
         ],
       },
@@ -459,7 +456,6 @@ export const dictionaries = {
         sectionLabel: "Partners",
         title: "Our Partners",
         items: [
-          { name: "Hanyang University", logo: "/images/partners/hanyang.png" },
           { name: "University of Iowa", logo: "/images/partners/iowa.svg" },
           { name: "University of Wisconsin-Madison", logo: "/images/partners/wisconsin.png" },
           { name: "University of Manitoba", logo: "/images/partners/manitoba.svg" },
@@ -473,36 +469,37 @@ export const dictionaries = {
       subtitle: "Delivering data-driven insight across the full research lifecycle",
       items: [
         {
-          title: "Medical Research Software",
-          desc: "We supply software solutions optimized for clinical research, imaging analysis, and PACS integration, backed by hands-on experience with FDA/CE regulatory approval.",
+          title: "Medical Research Software Supply",
+          desc: "We supply custom software solutions tailored to researchers' needs, including behavioral studies and imaging analysis.",
           details: [
-            "PACS/DICOM integration and custom imaging viewers",
-            "Clinical trial EDC system design & data management",
-            "FDA 510(k) / CE MDR regulatory documentation support",
+            "Behavioral study software development and delivery",
+            "Custom software development for 3D organoid data labeling and analysis",
+            "Development and deployment of a voice-disorder monitoring app for elderly patients in medically underserved areas",
           ],
-          tags: ["PACS Integration", "Clinical Data Management", "Regulatory Support"],
+          tags: ["Desktop Software", "Mobile Apps", "Web-Based Software"],
           color: "blue",
         },
         {
           title: "Deep Learning Data Analysis",
-          desc: "We apply deep learning to medical imaging (CT, MRI, X-ray), genomic data, and EMRs for diagnostic assistance, prognosis prediction, and pattern analysis.",
+          desc: "We apply deep learning to a wide range of medical data — imaging, audio, genomic, and structured clinical data — to provide diagnostic assistance, prognosis prediction, and pattern analysis.",
           details: [
-            "Segmentation & lesion-detection models for CT/MRI/X-ray",
-            "Biomarker discovery from genomic & omics data",
-            "Prognosis prediction modeling from longitudinal EMR data",
+            "Image segmentation",
+            "Biomarker discovery based on genomic and omics data",
+            "Event detection and prognosis prediction modeling using time-series data",
+            "Unsupervised learning-based pattern analysis and clustering",
           ],
-          tags: ["Imaging AI Analysis", "Prognosis Prediction Models", "Biomarker Discovery"],
+          tags: ["Deep Learning Analysis", "Predictive Models", "Biomarker Discovery"],
           color: "indigo",
         },
         {
           title: "Research Data Pipelines",
-          desc: "We design and build automated pipelines covering the full data lifecycle — collection, preprocessing, and analysis — for research institutions and hospitals, dramatically improving efficiency for recurring research tasks.",
+          desc: "We design and build pipelines covering the full data lifecycle — collection, preprocessing, and analysis — for research institutions and hospitals, dramatically improving efficiency for recurring research tasks.",
           details: [
-            "Automated ETL for large-scale cohort data collection & cleaning",
-            "Cloud-based research data lake architecture",
-            "Scheduled, monitored pipelines for recurring analysis workflows",
+            "Automated data collection and preprocessing",
+            "Cloud-based research data management system",
+            "Data analysis and visualization",
           ],
-          tags: ["Data Preprocessing", "Automated Pipelines", "Large-Scale Cohorts"],
+          tags: ["Data Collection", "Automated Pipelines", "Data Analysis & Visualization"],
           color: "cyan",
         },
         {
@@ -513,7 +510,7 @@ export const dictionaries = {
             "Manuscript preparation & submission support for SCI(E) journals",
             "Joint industry-academia R&D project planning & participation",
           ],
-          tags: ["Study Design", "Statistical Analysis", "Publication Support"],
+          tags: ["Study Design", "Data Analysis", "Publication Support"],
           color: "violet",
         },
       ],
@@ -556,7 +553,7 @@ export const dictionaries = {
       contactTitle: "Contact",
       addressValue: "306-2A, 55, Jungang-ro 32-gil, Yangcheon-gu, Seoul",
       copyright: "© 2026 Rad Science Inc. All rights reserved.",
-      bizReg: "Business Registration No.: 000-00-00000 | CEO: Hyunjin Cho",
+      bizReg: "Business Registration No.: 332-86-03868 | CEO: Hyunjin Cho",
     },
     processBento: {
       badge: "Our Process",
@@ -570,9 +567,9 @@ export const dictionaries = {
       title: "Why Rad Science?",
       subtitle: "In medical AI, success depends as much on domain understanding as on technology",
       strengths: [
-        { num: "5+", label: "Partner Institutions", desc: "Leading university hospitals and research institutions nationwide" },
+        { num: "5+", label: "Partner Institutions", desc: "Leading university hospitals and research institutions overseas" },
         { num: "15+", label: "SCI(E) Publications", desc: "Co-authored papers in internationally renowned journals featuring the CEO and executive directors as authors" },
-        { num: "5+ Yrs", label: "Medical AI Experience", desc: "Covering imaging, genomics, and EMR data" },
+        { num: "5+ Yrs", label: "Medical AI Experience", desc: "Covering imaging, audio, structured, and time-series data" },
         { num: "99%", label: "Client Satisfaction", desc: "Post-delivery maintenance and renewal rate" },
       ],
       differentiators: [
@@ -582,7 +579,7 @@ export const dictionaries = {
         },
         {
           title: "End-to-End Support",
-          desc: "From data-collection design to model development, manuscript writing, and regulatory support — one team handles the entire research journey.",
+          desc: "From data collection and design to model development and manuscript writing — one team handles the entire research journey.",
         },
         {
           title: "Rapid Prototyping",
@@ -591,7 +588,7 @@ export const dictionaries = {
       ],
     },
     ctaBanner: {
-      badge: "Free First Consultation",
+      badge: "Free Consultation",
       titleLine1: "Rad Science is Here for",
       titleLine2: "Your Institution's Research",
       subtitle:

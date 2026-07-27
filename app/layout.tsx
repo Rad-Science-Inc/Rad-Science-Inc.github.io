@@ -12,8 +12,8 @@ const SITE_URL = "https://radscience.ai.kr";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "래드사이언스 | 의료 연구 소프트웨어 & 딥러닝 데이터 분석",
-    template: "%s | 래드사이언스",
+    default: "래드사이언스 Rad Science | 의료 연구 소프트웨어 & 딥러닝 데이터 분석",
+    template: "%s | 래드사이언스 Rad Science",
   },
   description: "Rad Science는 의료 연구 소프트웨어 공급 및 딥러닝 기반 데이터 분석 서비스를 제공하는 전문 기업입니다.",
   keywords: "의료 소프트웨어, 딥러닝, 데이터 분석, 의료 AI, Rad Science, 래드사이언스",

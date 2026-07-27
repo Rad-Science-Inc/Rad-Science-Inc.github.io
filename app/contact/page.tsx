@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = getPageTitle(locale, "/contact");
   const description = dictionaries[locale].pageHeaders.contact.subtitle;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: "/contact" },
     openGraph: { title, description, url: "/contact" },
