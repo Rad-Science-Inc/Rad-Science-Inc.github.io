@@ -211,9 +211,9 @@ export default function About({ hideHeader }: { hideHeader?: boolean }) {
         {/* Partners */}
         <div className="mt-20 lg:mt-28">
           <p className="text-center text-xl lg:text-2xl font-bold text-gray-900 mb-12">{t.partners.title}</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12">
+          <div className="flex flex-wrap justify-center gap-x-10 gap-y-12">
             {t.partners.items.map((p) => (
-              <div key={p.name} className="flex flex-col items-center gap-3">
+              <div key={p.name} className="flex flex-col items-center gap-3 w-32 sm:w-36 lg:w-40">
                 <div className="h-16 w-full flex items-center justify-center">
                   {p.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
