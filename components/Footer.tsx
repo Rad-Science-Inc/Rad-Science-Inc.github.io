@@ -17,7 +17,7 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-2 mb-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo-blue.png" alt="Rad Science" className="h-7.5 w-auto" />
+              <img src="/images/logo.png" alt="Rad Science" className="h-7.5 w-auto" />
               <span className={`${playFont.className} text-white text-2xl`}>
                 Rad <span className="text-blue-400">Science</span>
               </span>

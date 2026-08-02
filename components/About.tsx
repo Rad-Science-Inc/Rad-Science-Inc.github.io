@@ -53,7 +53,7 @@ export default function About({ hideHeader }: { hideHeader?: boolean }) {
         <div ref={ref} className="section-reveal grid lg:grid-cols-[3fr_auto_4fr] items-center gap-10 lg:gap-14">
           <div className="flex flex-col items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo-blue.png" alt="Rad Science" className="h-36 w-auto" />
+            <img src="/images/logo.png" alt="Rad Science" className="h-36 w-auto" />
             <span className={`${playFont.className} text-3xl text-gray-900 whitespace-nowrap`}>
               Rad <span className="text-blue-600">Science</span>
             </span>

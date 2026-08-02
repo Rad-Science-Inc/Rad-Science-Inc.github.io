@@ -47,7 +47,7 @@ const organizationJsonLd = {
   name: "Rad Science",
   alternateName: "래드사이언스",
   url: SITE_URL,
-  logo: `${SITE_URL}/images/logo-blue.png`,
+  logo: `${SITE_URL}/images/logo.png`,
   description: "방사선 의학(Radiology)과 데이터 과학(Data Science)의 결합에서 출발한 의료 AI 전문 기업",
   email: "contact@radscience.ai.kr",
   telephone: "+82-70-7954-4150",
