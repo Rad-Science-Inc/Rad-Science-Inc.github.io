@@ -10,7 +10,7 @@
 
 ### 기술 스택
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
-- **Tailwind CSS v4** (`@tailwindcss/postcss` 플러그인 방식, 구버전 `@tailwind base/components/utilities` 문법 안 씀)
+- **Tailwind CSS v4** (`@tailwindcss/postcss` 플러그인 방식)
 - **framer-motion** — 스크롤/호버 애니메이션
 - **three.js** — 홈페이지 3D 파티클 비주얼 (`components/WovenCanvas.tsx`)
 - **@emailjs/browser** — 문의(Contact) 폼 이메일 발송 (백엔드 서버 없이 브라우저에서 직접 발송)
