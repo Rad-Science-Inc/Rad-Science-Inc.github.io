@@ -160,7 +160,7 @@ export default function Portfolio({ hideHeader }: { hideHeader?: boolean }) {
         {/* CTA */}
         <div className="mt-16 text-center p-10 rounded-2xl bg-linear-to-r from-blue-600 to-blue-500 text-white">
           <h3 className="text-2xl font-bold mb-3">귀 기관의 연구에 기여하고 싶습니다</h3>
-          <p className="text-blue-100 mb-6">첫 상담은 무료입니다. 연구 목표를 말씀해 주세요.</p>
+          <p className="text-blue-100 mb-6">상담은 항시 가능합니다. 연구 목표를 말씀해 주세요.</p>
           <Link
             href="/contact"
             className="inline-flex px-8 py-3.5 bg-white text-blue-600 font-bold rounded-full hover:bg-blue-50 transition-colors shadow-lg"

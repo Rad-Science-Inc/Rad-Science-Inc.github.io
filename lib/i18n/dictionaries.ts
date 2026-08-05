@@ -44,7 +44,7 @@ export const dictionaries = {
       subtitle:
         "Rad Science는 의료 연구 소프트웨어 공급과 딥러닝 기반 데이터 분석으로 연구자와 의료 기관의 다음 발견을 함께 만듭니다.",
       ctaPrimary: "서비스 살펴보기",
-      ctaSecondary: "무료 상담 신청",
+      ctaSecondary: "상담 신청",
       scrollLabel: "SCROLL",
       stats: [
         { num: "5+", label: "협력 기관" },
@@ -291,12 +291,12 @@ export const dictionaries = {
       ],
     },
     ctaBanner: {
-      badge: "상담 무료",
+      badge: "Submit Consultation",
       titleLine1: "귀 기관의 연구에",
       titleLine2: "Rad Science가 함께합니다",
       subtitle:
-        "연구 설계, 데이터 분석, 소프트웨어 도입 — 어느 단계든 지금 바로 이야기해 보세요. 상담은 무료입니다.",
-      ctaPrimary: "무료 상담 신청하기",
+        "연구 설계, 데이터 분석, 소프트웨어 도입 — 어느 단계든 지금 바로 이야기해 보세요. 상담은 항시 가능합니다.",
+      ctaPrimary: "상담 신청하기",
     },
   },
   en: {
@@ -342,7 +342,7 @@ export const dictionaries = {
       subtitle:
         "Rad Science combines medical research software with deep learning-based data analysis to help researchers and medical institutions make their next discovery, together.",
       ctaPrimary: "Explore Services",
-      ctaSecondary: "Request a Free Consultation",
+      ctaSecondary: "Request a Consultation",
       scrollLabel: "SCROLL",
       stats: [
         { num: "5+", label: "Partner Institutions" },
@@ -588,12 +588,12 @@ export const dictionaries = {
       ],
     },
     ctaBanner: {
-      badge: "Free Consultation",
+      badge: "Submit Consultation",
       titleLine1: "Rad Science is Here for",
       titleLine2: "Your Institution's Research",
       subtitle:
-        "Study design, data analysis, software adoption — whatever stage you're at, let's talk today. Your first consultation is free.",
-      ctaPrimary: "Request a Free Consultation",
+        "Study design, data analysis, or software adoption — whatever stage you're at, let's talk today.",
+      ctaPrimary: "Request a Consultation",
     },
   },
 } satisfies Record<Locale, unknown>;
