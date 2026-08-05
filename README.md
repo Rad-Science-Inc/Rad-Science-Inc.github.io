@@ -97,10 +97,8 @@ NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=
 | `landing/WhyUs.tsx` | 홈: 강점/차별점 섹션 |
 | `landing/CtaBanner.tsx` | 홈: 하단 상담 신청 CTA |
 
-**현재 사용되지 않는(orphaned) 컴포넌트** — 삭제하지 말고 참고만 하세요, 향후 재사용 가능성 있음:
-- `HeroFlow.tsx` — 어디서도 import되지 않음
-- `landing/ServicesPreview.tsx` — 다국어 미적용(한글 하드코딩), `ProcessBento.tsx`로 대체된 것으로 보임
-- `landing/PortfolioHighlights.tsx` — 포트폴리오 비활성화와 함께 주석 처리됨
+**현재 사용되지 않는(orphaned) 컴포넌트**:
+- `landing/PortfolioHighlights.tsx` — 포트폴리오 비활성화와 함께 주석 처리됨 (삭제하지 말 것, 포트폴리오 재활성화 시 같이 복구)
 
 ---
 
