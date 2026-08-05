@@ -187,8 +187,6 @@ public/
 
 > **로고를 교체하고 싶을 때**: `public/images/logo.png`와 `app/icon.png`, `app/apple-icon.png` 세 파일을 같은 이름으로 덮어쓰면 됩니다. 이 프로젝트는 `next/image`를 쓰지 않고(순수 `<img>` 태그) 이미지 최적화 없이 그대로 서빙하므로, 웹용으로 미리 적절히 압축/리사이즈된 파일을 넣는 게 좋습니다.
 
-**주의**: `public/file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`는 `create-next-app` 초기 생성 시 남은 미사용 샘플 파일입니다. 코드 어디에서도 참조하지 않으니 삭제해도 안전합니다.
-
 ---
 
 ## 7. SEO / 메타데이터
