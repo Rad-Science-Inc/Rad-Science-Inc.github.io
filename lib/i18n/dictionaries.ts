@@ -419,7 +419,7 @@ export const dictionaries = {
       orgChart: {
         members: [
           { name: "Seongho Cho", role: "Executive Director", bio: "Leads research advisory and project concept design, setting overall direction" },
-          { name: "Jay Kim", role: "Head of Product and Operations", bio: "Oversees project execution, hands-on development, and software as a whole" },
+          { name: "Sungjoong Kim", role: "Head of Product and Operations", bio: "Oversees project execution, hands-on development, and software as a whole" },
           { name: "Kijin Yeom", role: "AI Data Engineer", bio: "Focuses on data processing and analysis to derive research insights" },
         ],
       },
