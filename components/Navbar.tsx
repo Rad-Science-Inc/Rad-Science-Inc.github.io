@@ -42,7 +42,7 @@ export default function Navbar() {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navBg}`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8 h-12 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
+        <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 group">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo.png" alt="Rad Science" className="h-7.5 w-auto" />
           <span className={`${playFont.className} text-2xl tracking-tight text-white`}>
