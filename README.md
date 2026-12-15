@@ -176,8 +176,7 @@ public/
         ├── wisconsin.png
         ├── hanyang.png
         ├── manitoba.svg
-        ├── iowa.svg
-        └── xandar-kardian.png
+        └── iowa.svg
 ```
 
 **앱 파비콘/OG 이미지** (Next.js 파일 컨벤션, `public/`이 아닌 `app/`에 위치 — 파일만 같은 이름으로 교체하면 코드 수정 없이 자동 반영):
