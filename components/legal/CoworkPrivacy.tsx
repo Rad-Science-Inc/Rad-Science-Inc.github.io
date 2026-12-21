@@ -16,7 +16,7 @@ const CONTENT: Record<
     title: "개인정보처리방침",
     effective: "시행일: 2026년 12월 21일",
     intro:
-      "주식회사 래드사이언스(Rad Science Inc., 이하 “회사”)는 Cowork(직장동료) 앱(이하 “앱”)을 만들고 운영합니다. 이 방침은 앱이 어떤 정보를 다루는지, 그리고 회사가 왜 개인정보를 수집하지 않는지 설명합니다.",
+      "주식회사 래드사이언스(Rad Science Inc., 이하 “회사”)는 Cowork(직장동료) 앱(이하 “앱”)을 만들고 운영합니다. 이 방침은 앱이 어떤 정보를 어디에 저장하는지 설명합니다. 회사는 앱 사용자의 개인정보를 수집하지 않습니다.",
     sections: [
       {
         title: "1. 수집하는 개인정보",
@@ -81,7 +81,7 @@ const CONTENT: Record<
     title: "Privacy Policy",
     effective: "Effective: December 21, 2026",
     intro:
-      "Rad Science Inc. (“we”) makes and operates the Cowork app (the “app”). This policy explains what information the app handles and why we do not collect personal data.",
+      "Rad Science Inc. (“we”) makes and operates the Cowork app (the “app”). This policy explains what information the app handles and where it is stored. We do not collect personal information from app users.",
     sections: [
       {
         title: "1. Information we collect",
