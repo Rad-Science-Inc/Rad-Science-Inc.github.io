@@ -16,7 +16,7 @@ const CONTENT: Record<
     title: "개인정보처리방침",
     effective: "시행일: 2026년 12월 21일",
     intro:
-      "래드사이언스(Rad Science, 이하 “회사”)는 Cowork(직장동료) 앱(이하 “앱”)을 만들고 운영합니다. 이 방침은 앱이 어떤 정보를 다루는지, 그리고 회사가 왜 개인정보를 수집하지 않는지 설명합니다.",
+      "주식회사 래드사이언스(Rad Science Inc., 이하 “회사”)는 Cowork(직장동료) 앱(이하 “앱”)을 만들고 운영합니다. 이 방침은 앱이 어떤 정보를 다루는지, 그리고 회사가 왜 개인정보를 수집하지 않는지 설명합니다.",
     sections: [
       {
         title: "1. 수집하는 개인정보",
@@ -28,7 +28,8 @@ const CONTENT: Record<
       {
         title: "2. 기기에 저장되는 정보",
         body: [
-          "게임 진행 상황(급여 잔액, 구입한 아이템, 배치, 근무 시간 설정)과 앱 설정(소리, 언어 등)은 사용자의 기기 안에만 저장됩니다.",
+          "게임 진행 상황(게임 내 가상 화폐 잔액, 구입한 아이템, 배치, 근무 시간 설정)과 앱 설정(소리, 언어 등)은 사용자의 기기 안에만 저장됩니다.",
+          "앱 안에서 “급여”로 표시되는 금액은 게임 진행에만 쓰이는 가상 화폐로, 실제 화폐가 아니며 현금이나 다른 재화로 바꾸거나 돌려받을 수 없습니다.",
           "이 정보는 회사로 전송되지 않으며, 앱을 삭제하면 함께 지워집니다.",
         ],
       },
@@ -36,7 +37,7 @@ const CONTENT: Record<
         title: "3. 기기 간 동기화 (iCloud / Google Play 게임즈)",
         body: [
           "여러 기기에서 진행 상황을 이어 하기 위해, 앱은 기기에 이미 로그인된 사용자 본인의 계정을 사용합니다. iPhone·iPad에서는 Apple iCloud의 키-값 저장소를, Android에서는 Google Play 게임즈의 저장된 게임을 사용합니다.",
-          "동기화되는 내용은 급여 잔액, 급여로 산 아이템, 배치, 무료로 고른 일터뿐입니다. 이 정보는 사용자의 Apple 또는 Google 계정에 저장되며, 회사는 이에 접근할 수 없습니다. 해당 정보의 처리는 Apple과 Google의 개인정보처리방침을 따릅니다.",
+          "동기화되는 내용은 게임 내 가상 화폐 잔액, 가상 화폐로 산 아이템, 배치, 무료로 고른 일터뿐입니다. 이 정보는 사용자의 Apple 또는 Google 계정에 저장되며, 회사는 이에 접근할 수 없습니다. 해당 정보의 처리는 Apple과 Google의 개인정보처리방침을 따릅니다.",
         ],
       },
       {
@@ -69,7 +70,7 @@ const CONTENT: Record<
         title: "8. 문의",
         body: [
           "개인정보에 관한 문의는 아래로 연락해 주세요.",
-          "래드사이언스 (Rad Science) · contact@radscience.ai.kr",
+          "주식회사 래드사이언스 (Rad Science Inc.) · contact@radscience.ai.kr",
           "서울특별시 양천구 중앙로32길 55 306호 2A",
         ],
       },
@@ -92,7 +93,8 @@ const CONTENT: Record<
       {
         title: "2. Information stored on your device",
         body: [
-          "Your progress (pay balance, items bought, placement, and work-hour settings) and app settings (such as sound and language) are stored only on your device.",
+          "Your progress (in-game virtual currency balance, items bought, placement, and work-hour settings) and app settings (such as sound and language) are stored only on your device.",
+          "The amount shown as “pay” in the app is an in-game virtual currency used only for gameplay. It is not real money, has no monetary value, and cannot be exchanged, cashed out, or refunded for money or anything of value.",
           "This information is never sent to us, and it is removed when you delete the app.",
         ],
       },
@@ -100,7 +102,7 @@ const CONTENT: Record<
         title: "3. Sync across devices (iCloud / Google Play Games)",
         body: [
           "To let you continue on another device, the app uses the account your device is already signed into: Apple iCloud key-value storage on iPhone and iPad, and Google Play Games Saved Games on Android.",
-          "Only your pay balance, items bought with pay, placement, and your free workplace pick are synced. This information is stored in your own Apple or Google account, and we cannot access it. Apple's and Google's privacy policies apply to it.",
+          "Only your in-game virtual currency balance, items bought with it, placement, and your free workplace pick are synced. This information is stored in your own Apple or Google account, and we cannot access it. Apple's and Google's privacy policies apply to it.",
         ],
       },
       {
