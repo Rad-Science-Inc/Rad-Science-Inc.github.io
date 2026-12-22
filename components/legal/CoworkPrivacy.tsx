@@ -1,26 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useLanguage } from "@/lib/i18n/LanguageContext";
+import LegalDoc, { type DocContent, type DocLang } from "./LegalDoc";
 
 // Cowork(직장동료) 앱 개인정보처리방침. 앱 스토어에 등록하는 주소: https://radscience.ai.kr/cowork/privacy/
 // 내용을 바꾸면 ko/en/ja/zh 네 블록을 모두 고치고 effective 날짜도 바꿀 것.
-// 사이트 전체는 한국어/영어뿐이라, 이 페이지만 일본어·중국어(간체)를 따로 고를 수 있다 (앱이 네 언어를 지원).
 
-type Section = { title: string; body: string[] };
-type PolicyLang = "ko" | "en" | "ja" | "zh";
-
-const LANGS: { code: PolicyLang; label: string }[] = [
-  { code: "ko", label: "한국어" },
-  { code: "en", label: "English" },
-  { code: "ja", label: "日本語" },
-  { code: "zh", label: "简体中文" },
-];
-
-const CONTENT: Record<
-  PolicyLang,
-  { badge: string; title: string; effective: string; intro: string; sections: Section[] }
-> = {
+const CONTENT: Record<DocLang, DocContent> = {
   ko: {
     badge: "Cowork · 직장동료",
     title: "개인정보처리방침",
@@ -80,7 +65,7 @@ const CONTENT: Record<
         title: "8. 문의",
         body: [
           "개인정보에 관한 문의는 아래로 연락해 주세요.",
-          "주식회사 래드사이언스 (Rad Science Inc.) · contact@radscience.ai.kr",
+          "주식회사 래드사이언스 (Rad Science Inc.) · cowork@radscience.ai.kr",
           "서울특별시 양천구 중앙로32길 55 306호 2A",
         ],
       },
@@ -145,7 +130,7 @@ const CONTENT: Record<
         title: "8. Contact",
         body: [
           "For questions about privacy, please contact us:",
-          "Rad Science Inc. · contact@radscience.ai.kr",
+          "Rad Science Inc. · cowork@radscience.ai.kr",
           "306-2A, 55, Jungang-ro 32-gil, Yangcheon-gu, Seoul, Republic of Korea",
         ],
       },
@@ -210,7 +195,7 @@ const CONTENT: Record<
         title: "8. お問い合わせ",
         body: [
           "個人情報に関するお問い合わせは、以下までご連絡ください。",
-          "Rad Science Inc.（주식회사 래드사이언스）· contact@radscience.ai.kr",
+          "Rad Science Inc.（주식회사 래드사이언스）· cowork@radscience.ai.kr",
           "大韓民国 ソウル特別市 陽川区 中央路32ギル 55 306号 2A",
         ],
       },
@@ -275,7 +260,7 @@ const CONTENT: Record<
         title: "8. 联系我们",
         body: [
           "如对隐私有任何疑问，请通过以下方式联系我们：",
-          "Rad Science Inc.（주식회사 래드사이언스）· contact@radscience.ai.kr",
+          "Rad Science Inc.（주식회사 래드사이언스）· cowork@radscience.ai.kr",
           "大韩民国首尔特别市阳川区中央路32街55号 306室 2A",
         ],
       },
@@ -284,72 +269,13 @@ const CONTENT: Record<
 };
 
 export default function CoworkPrivacy() {
-  const { lang: siteLang } = useLanguage();
-  const [picked, setPicked] = useState<PolicyLang | null>(null);
-
-  // ?lang=ja 같은 주소나 브라우저 언어가 일본어·중국어면 그 언어로 연다. 아니면 사이트 언어.
-  // 정적 사이트라 주소와 브라우저 언어는 화면이 뜬 뒤에야 읽을 수 있다 (LanguageContext와 같은 방식).
-  /* eslint-disable react-hooks/set-state-in-effect */
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("lang");
-    if (q === "ko" || q === "en" || q === "ja" || q === "zh") {
-      setPicked(q);
-      return;
-    }
-    const nav = navigator.language.toLowerCase();
-    if (nav.startsWith("ja")) setPicked("ja");
-    else if (nav.startsWith("zh")) setPicked("zh");
-  }, []);
-  /* eslint-enable react-hooks/set-state-in-effect */
-
-  const lang: PolicyLang = picked ?? siteLang;
-  const c = CONTENT[lang];
-
   return (
-    <>
-      <div className="relative pt-16 overflow-hidden bg-linear-to-br from-slate-900 via-blue-950 to-slate-900">
-        <div className="relative max-w-3xl mx-auto px-6 lg:px-8 py-16">
-          <span className="inline-block px-4 py-1.5 bg-blue-500/20 border border-blue-400/30 text-blue-300 text-sm font-semibold rounded-full mb-4">
-            {c.badge}
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3 leading-tight">{c.title}</h1>
-          <p className="text-blue-200">{c.effective}</p>
-          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Language">
-            {LANGS.map((l) => (
-              <button
-                key={l.code}
-                type="button"
-                lang={l.code}
-                onClick={() => setPicked(l.code)}
-                aria-pressed={lang === l.code}
-                className={
-                  "px-3 py-1 rounded-full text-sm border transition-colors " +
-                  (lang === l.code
-                    ? "bg-blue-500/30 border-blue-300/60 text-white"
-                    : "border-blue-400/30 text-blue-200 hover:bg-blue-500/10")
-                }
-              >
-                {l.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-      <article className="bg-white" lang={lang === "zh" ? "zh-Hans" : lang}>
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 py-14 text-slate-700 leading-relaxed">
-          <p className="mb-10">{c.intro}</p>
-          {c.sections.map((s) => (
-            <section key={s.title} className="mb-9">
-              <h2 className="text-xl font-bold text-slate-900 mb-3">{s.title}</h2>
-              {s.body.map((p) => (
-                <p key={p} className="mb-2">
-                  {p}
-                </p>
-              ))}
-            </section>
-          ))}
-        </div>
-      </article>
-    </>
+    <LegalDoc
+      content={CONTENT}
+      related={{
+        href: "/cowork/terms",
+        label: { ko: "이용약관", en: "Terms of Service", ja: "利用規約", zh: "服务条款" },
+      }}
+    />
   );
 }
