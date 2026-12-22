@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
-// Cowork 법적 문서(개인정보처리방침, 이용약관)의 공통 틀. 네 언어를 이 페이지 안에서 고를 수 있다.
+// Cowork 문서(개인정보처리방침, 이용약관, 고객지원)의 공통 틀. 네 언어를 이 페이지 안에서 고를 수 있다.
 // 사이트 전체는 한국어/영어뿐이라, 이 문서들만 일본어·중국어(간체)를 따로 지원한다 (앱이 네 언어를 지원).
 
 export type Section = { title: string; body: string[] };
@@ -23,12 +23,35 @@ const LANGS: { code: DocLang; label: string }[] = [
   { code: "zh", label: "简体中文" },
 ];
 
+type Related = { href: string; label: Record<DocLang, string> };
+
+// 글 속의 메일 주소와 애플 환불 주소를 누를 수 있게 한다 (고객지원 페이지에서만).
+const LINKS = /(cowork@radscience\.ai\.kr|reportaproblem\.apple\.com)/;
+function withLinks(text: string) {
+  return text.split(LINKS).map((t, i) =>
+    LINKS.test(t) ? (
+      <a
+        key={i}
+        href={t.includes("@") ? `mailto:${t}` : `https://${t}`}
+        className="text-blue-600 hover:underline"
+      >
+        {t}
+      </a>
+    ) : (
+      t
+    ),
+  );
+}
+
 export default function LegalDoc({
   content,
   related,
+  contact,
 }: {
   content: Record<DocLang, DocContent>;
-  related?: { href: string; label: Record<DocLang, string> };
+  related?: Related | Related[];
+  /** 있으면 소개 글 아래에 메일 보내기 버튼을 보인다. */
+  contact?: { email: string; label: Record<DocLang, string> };
 }) {
   const { lang: siteLang } = useLanguage();
   const [picked, setPicked] = useState<DocLang | null>(null);
@@ -83,13 +106,24 @@ export default function LegalDoc({
       </div>
       <article className="bg-white" lang={lang === "zh" ? "zh-Hans" : lang}>
         <div className="max-w-3xl mx-auto px-6 lg:px-8 py-14 text-slate-700 leading-relaxed">
-          <p className="mb-10">{c.intro}</p>
+          <p className={contact ? "mb-6" : "mb-10"}>{c.intro}</p>
+          {contact && (
+            <div className="mb-12">
+              <a
+                href={`mailto:${contact.email}?subject=Cowork`}
+                className="inline-block px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors"
+              >
+                {contact.label[lang]}
+              </a>
+              <p className="mt-3 text-sm text-slate-500 select-all">{contact.email}</p>
+            </div>
+          )}
           {c.sections.map((s) => (
             <section key={s.title} className="mb-9">
               <h2 className="text-xl font-bold text-slate-900 mb-3">{s.title}</h2>
               {s.body.map((p) => (
                 <p key={p} className="mb-2">
-                  {p}
+                  {contact ? withLinks(p) : p}
                 </p>
               ))}
             </section>
@@ -97,9 +131,15 @@ export default function LegalDoc({
           {related && (
             <p className="mt-12 pt-6 border-t border-slate-200 text-sm">
               {/* 이 사이트는 끝에 /가 붙은 주소를 못 찾으므로 Link(자동으로 / 붙임) 대신 a를 쓴다 */}
-              <a href={`${related.href}?lang=${lang}`} className="text-blue-600 hover:underline">
-                {related.label[lang]}
-              </a>
+              {[related].flat().map((r) => (
+                <a
+                  key={r.href}
+                  href={`${r.href}?lang=${lang}`}
+                  className="mr-6 text-blue-600 hover:underline"
+                >
+                  {r.label[lang]}
+                </a>
+              ))}
             </p>
           )}
         </div>
