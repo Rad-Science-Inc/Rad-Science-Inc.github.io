@@ -1,20 +1,30 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 // Cowork(직장동료) 앱 개인정보처리방침. 앱 스토어에 등록하는 주소: https://radscience.ai.kr/cowork/privacy/
-// 내용을 바꾸면 ko/en 두 블록을 모두 고치고 effective 날짜도 바꿀 것.
+// 내용을 바꾸면 ko/en/ja/zh 네 블록을 모두 고치고 effective 날짜도 바꿀 것.
+// 사이트 전체는 한국어/영어뿐이라, 이 페이지만 일본어·중국어(간체)를 따로 고를 수 있다 (앱이 네 언어를 지원).
 
 type Section = { title: string; body: string[] };
+type PolicyLang = "ko" | "en" | "ja" | "zh";
+
+const LANGS: { code: PolicyLang; label: string }[] = [
+  { code: "ko", label: "한국어" },
+  { code: "en", label: "English" },
+  { code: "ja", label: "日本語" },
+  { code: "zh", label: "简体中文" },
+];
 
 const CONTENT: Record<
-  "ko" | "en",
+  PolicyLang,
   { badge: string; title: string; effective: string; intro: string; sections: Section[] }
 > = {
   ko: {
     badge: "Cowork · 직장동료",
     title: "개인정보처리방침",
-    effective: "시행일: 2026년 12월 21일",
+    effective: "시행일: 2026년 12월 22일",
     intro:
       "주식회사 래드사이언스(Rad Science Inc., 이하 “회사”)는 Cowork(직장동료) 앱(이하 “앱”)을 만들고 운영합니다. 이 방침은 앱이 어떤 정보를 어디에 저장하는지 설명합니다. 회사는 앱 사용자의 개인정보를 수집하지 않습니다.",
     sections: [
@@ -79,7 +89,7 @@ const CONTENT: Record<
   en: {
     badge: "Cowork",
     title: "Privacy Policy",
-    effective: "Effective: December 21, 2026",
+    effective: "Effective: December 22, 2026",
     intro:
       "Rad Science Inc. (“we”) makes and operates the Cowork app (the “app”). This policy explains what information the app handles and where it is stored. We do not collect personal information from app users.",
     sections: [
@@ -141,10 +151,158 @@ const CONTENT: Record<
       },
     ],
   },
+  ja: {
+    badge: "Cowork · 同僚",
+    title: "プライバシーポリシー",
+    effective: "施行日：2026年12月22日",
+    intro:
+      "Rad Science Inc.（주식회사 래드사이언스、以下「当社」）は、Cowork（同僚）アプリ（以下「本アプリ」）を開発・運営しています。本ポリシーは、本アプリがどのような情報をどこに保存するかを説明するものです。当社は本アプリの利用者から個人情報を収集しません。",
+    sections: [
+      {
+        title: "1. 収集する個人情報",
+        body: [
+          "当社は、本アプリを通じていかなる個人情報も収集しません。",
+          "本アプリには会員登録やログインはなく、広告、分析ツール、トラッキング機能もありません。本アプリは当社のサーバーにいかなる情報も送信しません。",
+        ],
+      },
+      {
+        title: "2. 端末に保存される情報",
+        body: [
+          "ゲームの進行状況（ゲーム内仮想通貨の残高、購入したアイテム、配置、勤務時間の設定）とアプリの設定（音量、言語など）は、利用者の端末内にのみ保存されます。",
+          "本アプリ内で「給料」として表示される金額は、ゲームの進行にのみ使われる仮想通貨です。実際の通貨ではなく、金銭的価値はなく、現金その他の価値あるものと交換、換金、払い戻しすることはできません。",
+          "これらの情報が当社に送信されることはなく、本アプリを削除すると一緒に消去されます。",
+        ],
+      },
+      {
+        title: "3. 端末間の同期（iCloud / Google Play ゲーム）",
+        body: [
+          "別の端末でも続きを遊べるように、本アプリは端末にすでにサインインしている利用者本人のアカウントを使用します。iPhone・iPadでは Apple iCloud のキー値ストレージを、Androidでは Google Play ゲームの保存済みゲームを使用します。",
+          "同期されるのは、ゲーム内仮想通貨の残高、仮想通貨で購入したアイテム、配置、無料で選んだ職場のみです。これらの情報は利用者の Apple または Google アカウントに保存され、当社はアクセスできません。これらの情報の取り扱いには、Apple および Google のプライバシーポリシーが適用されます。",
+        ],
+      },
+      {
+        title: "4. アプリ内課金",
+        body: [
+          "職場の購入は Apple App Store または Google Play を通じて行われます。支払い方法、氏名、メールアドレスなどの決済情報は Apple と Google が取り扱い、当社には提供されません。",
+          "本アプリは、購入した職場を開放するために、ストアが端末に送る購入確認のみを使用します。",
+        ],
+      },
+      {
+        title: "5. 子どもの個人情報",
+        body: [
+          "本アプリは13歳未満の子どもを対象としていません。なお、本アプリは誰からも個人情報を収集しません。",
+        ],
+      },
+      {
+        title: "6. 情報の削除",
+        body: [
+          "端末に保存された情報は、本アプリを削除すると消去されます。",
+          "iCloud に同期された情報は、iPhone・iPad の 設定 › [ユーザ名] › iCloud › アカウントのストレージを管理 から、Google Play ゲームの保存済みゲームは Google Play ゲームの設定から削除できます。",
+        ],
+      },
+      {
+        title: "7. 本ポリシーの変更",
+        body: [
+          "本ポリシーを変更した場合は、新しい内容と施行日を本ページに掲載します。",
+        ],
+      },
+      {
+        title: "8. お問い合わせ",
+        body: [
+          "個人情報に関するお問い合わせは、以下までご連絡ください。",
+          "Rad Science Inc.（주식회사 래드사이언스）· contact@radscience.ai.kr",
+          "大韓民国 ソウル特別市 陽川区 中央路32ギル 55 306号 2A",
+        ],
+      },
+    ],
+  },
+  zh: {
+    badge: "Cowork · 同事",
+    title: "隐私政策",
+    effective: "生效日期：2026年12月22日",
+    intro:
+      "Rad Science Inc.（주식회사 래드사이언스，以下简称“我们”）开发并运营 Cowork（同事）应用（以下简称“本应用”）。本政策说明本应用处理哪些信息以及这些信息存储在哪里。我们不收集本应用用户的个人信息。",
+    sections: [
+      {
+        title: "1. 我们收集的个人信息",
+        body: [
+          "我们不会通过本应用收集任何个人信息。",
+          "本应用没有注册或登录，也没有广告、分析工具或追踪功能。本应用不会向我们的服务器发送任何信息。",
+        ],
+      },
+      {
+        title: "2. 存储在设备上的信息",
+        body: [
+          "游戏进度（游戏内虚拟货币余额、已购买的物品、摆放位置及工作时间设置）和应用设置（如音量、语言）仅存储在您的设备上。",
+          "本应用中显示为“工资”的金额是仅用于游戏进程的游戏内虚拟货币。它不是真实货币，不具有任何货币价值，不能兑换、提现或退款为金钱或任何有价物品。",
+          "这些信息不会发送给我们，删除本应用时会一并删除。",
+        ],
+      },
+      {
+        title: "3. 跨设备同步（iCloud / Google Play 游戏）",
+        body: [
+          "为了让您在其他设备上继续游戏，本应用会使用您设备上已登录的本人账户：在 iPhone 和 iPad 上使用 Apple iCloud 键值存储，在 Android 上使用 Google Play 游戏的已保存游戏。",
+          "同步的内容仅限游戏内虚拟货币余额、用虚拟货币购买的物品、摆放位置以及您免费选择的工作场所。这些信息存储在您自己的 Apple 或 Google 账户中，我们无法访问。这些信息的处理适用 Apple 和 Google 的隐私政策。",
+        ],
+      },
+      {
+        title: "4. 应用内购买",
+        body: [
+          "工作场所通过 Apple App Store 或 Google Play 购买。付款方式、姓名、电子邮件等支付信息由 Apple 和 Google 处理，不会提供给我们。",
+          "本应用仅使用商店发送到您设备的购买确认来解锁您购买的工作场所。",
+        ],
+      },
+      {
+        title: "5. 儿童隐私",
+        body: [
+          "本应用并非面向13岁以下儿童。无论如何，本应用不会向任何人收集个人信息。",
+        ],
+      },
+      {
+        title: "6. 删除信息",
+        body: [
+          "删除本应用时，存储在设备上的信息将被删除。",
+          "同步到 iCloud 的数据可在 iPhone 和 iPad 的 设置 › [您的姓名] › iCloud › 管理账户储存空间 中删除；Google Play 游戏的已保存游戏可在 Google Play 游戏设置中删除。",
+        ],
+      },
+      {
+        title: "7. 政策变更",
+        body: [
+          "如本政策发生变更，我们将在本页面发布新内容及生效日期。",
+        ],
+      },
+      {
+        title: "8. 联系我们",
+        body: [
+          "如对隐私有任何疑问，请通过以下方式联系我们：",
+          "Rad Science Inc.（주식회사 래드사이언스）· contact@radscience.ai.kr",
+          "大韩民国首尔特别市阳川区中央路32街55号 306室 2A",
+        ],
+      },
+    ],
+  },
 };
 
 export default function CoworkPrivacy() {
-  const { lang } = useLanguage();
+  const { lang: siteLang } = useLanguage();
+  const [picked, setPicked] = useState<PolicyLang | null>(null);
+
+  // ?lang=ja 같은 주소나 브라우저 언어가 일본어·중국어면 그 언어로 연다. 아니면 사이트 언어.
+  // 정적 사이트라 주소와 브라우저 언어는 화면이 뜬 뒤에야 읽을 수 있다 (LanguageContext와 같은 방식).
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("lang");
+    if (q === "ko" || q === "en" || q === "ja" || q === "zh") {
+      setPicked(q);
+      return;
+    }
+    const nav = navigator.language.toLowerCase();
+    if (nav.startsWith("ja")) setPicked("ja");
+    else if (nav.startsWith("zh")) setPicked("zh");
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  const lang: PolicyLang = picked ?? siteLang;
   const c = CONTENT[lang];
 
   return (
@@ -156,9 +314,28 @@ export default function CoworkPrivacy() {
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3 leading-tight">{c.title}</h1>
           <p className="text-blue-200">{c.effective}</p>
+          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Language">
+            {LANGS.map((l) => (
+              <button
+                key={l.code}
+                type="button"
+                lang={l.code}
+                onClick={() => setPicked(l.code)}
+                aria-pressed={lang === l.code}
+                className={
+                  "px-3 py-1 rounded-full text-sm border transition-colors " +
+                  (lang === l.code
+                    ? "bg-blue-500/30 border-blue-300/60 text-white"
+                    : "border-blue-400/30 text-blue-200 hover:bg-blue-500/10")
+                }
+              >
+                {l.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
-      <article className="bg-white">
+      <article className="bg-white" lang={lang === "zh" ? "zh-Hans" : lang}>
         <div className="max-w-3xl mx-auto px-6 lg:px-8 py-14 text-slate-700 leading-relaxed">
           <p className="mb-10">{c.intro}</p>
           {c.sections.map((s) => (
