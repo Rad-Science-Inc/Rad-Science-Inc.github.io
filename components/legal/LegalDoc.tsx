@@ -23,10 +23,14 @@ const LANGS: { code: DocLang; label: string }[] = [
   { code: "zh", label: "简体中文" },
 ];
 
-type Related = { href: string; label: Record<DocLang, string> };
+// 한국어와 영어는 꼭 있어야 하고, 일본어·중국어는 없으면 고르는 단추도 안 보인다.
+export type ByLang<T> = Record<"ko" | "en", T> & Partial<Record<DocLang, T>>;
 
-// 글 속의 메일 주소와 애플 환불 주소를 누를 수 있게 한다 (고객지원 페이지에서만).
-const LINKS = /(cowork@radscience\.ai\.kr|reportaproblem\.apple\.com)/;
+type Related = { href: string; label: ByLang<string> };
+
+// 글 속의 메일 주소와 아래 주소를 누를 수 있게 한다 (고객지원 페이지, 또는 links를 켠 문서).
+const LINKS =
+  /((?:cowork|contact)@radscience\.ai\.kr|reportaproblem\.apple\.com|policies\.google\.com\/[a-z/-]+|support\.google\.com\/[a-z/0-9]+)/;
 function withLinks(text: string) {
   return text.split(LINKS).map((t, i) =>
     LINKS.test(t) ? (
@@ -47,11 +51,14 @@ export default function LegalDoc({
   content,
   related,
   contact,
+  links = !!contact,
 }: {
-  content: Record<DocLang, DocContent>;
+  content: ByLang<DocContent>;
   related?: Related | Related[];
   /** 있으면 소개 글 아래에 메일 보내기 버튼을 보인다. */
-  contact?: { email: string; label: Record<DocLang, string> };
+  contact?: { email: string; subject: string; label: ByLang<string> };
+  /** 글 속의 주소를 누를 수 있게 한다. */
+  links?: boolean;
 }) {
   const { lang: siteLang } = useLanguage();
   const [picked, setPicked] = useState<DocLang | null>(null);
@@ -71,8 +78,9 @@ export default function LegalDoc({
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  const lang: DocLang = picked ?? siteLang;
-  const c = content[lang];
+  const wanted: DocLang = picked ?? siteLang;
+  const lang: DocLang = content[wanted] ? wanted : "en";
+  const c = content[lang] ?? content.en;
 
   return (
     <>
@@ -84,7 +92,7 @@ export default function LegalDoc({
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3 leading-tight">{c.title}</h1>
           <p className="text-blue-200">{c.effective}</p>
           <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Language">
-            {LANGS.map((l) => (
+            {LANGS.filter((l) => content[l.code]).map((l) => (
               <button
                 key={l.code}
                 type="button"
@@ -110,10 +118,10 @@ export default function LegalDoc({
           {contact && (
             <div className="mb-12">
               <a
-                href={`mailto:${contact.email}?subject=Cowork`}
+                href={`mailto:${contact.email}?subject=${encodeURIComponent(contact.subject)}`}
                 className="inline-block px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors"
               >
-                {contact.label[lang]}
+                {contact.label[lang] ?? contact.label.en}
               </a>
               <p className="mt-3 text-sm text-slate-500 select-all">{contact.email}</p>
             </div>
@@ -123,7 +131,7 @@ export default function LegalDoc({
               <h2 className="text-xl font-bold text-slate-900 mb-3">{s.title}</h2>
               {s.body.map((p) => (
                 <p key={p} className="mb-2">
-                  {contact ? withLinks(p) : p}
+                  {links ? withLinks(p) : p}
                 </p>
               ))}
             </section>
@@ -137,7 +145,7 @@ export default function LegalDoc({
                   href={`${r.href}?lang=${lang}`}
                   className="mr-6 text-blue-600 hover:underline"
                 >
-                  {r.label[lang]}
+                  {r.label[lang] ?? r.label.en}
                 </a>
               ))}
             </p>

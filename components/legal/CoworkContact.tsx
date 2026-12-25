@@ -194,6 +194,7 @@ export default function CoworkContact() {
       content={CONTENT}
       contact={{
         email: EMAIL,
+        subject: "Cowork",
         label: { ko: "메일 보내기", en: "Email us", ja: "メールを送る", zh: "发送邮件" },
       }}
       related={[
